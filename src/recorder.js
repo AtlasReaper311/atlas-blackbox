@@ -139,6 +139,35 @@ export function incidentId(now) {
   );
 }
 
+/* One-shot shelf clear. Dependabot failures and the paused postmortem
+   backlog filled the incident menu. This id runs once per recorder: it
+   deletes incident rows and the open-incident cursor, then never again.
+   The rolling frame buffer and published postmortem files stay. */
+export const INCIDENT_SHELF_RESET_ID = "2026-12-14-fresh-start";
+const INCIDENT_SHELF_RESET_KEY = "incident_shelf_reset";
+
+export function resetIncidentShelf(sql, resetId = INCIDENT_SHELF_RESET_ID) {
+  const row = sql.exec(
+    "SELECT value FROM meta WHERE key = ?",
+    INCIDENT_SHELF_RESET_KEY,
+  ).toArray()[0];
+  if (row && row.value === resetId) return false;
+  sql.exec("DELETE FROM incidents");
+  sql.exec(
+    "INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+    "open_incident_id", "",
+  );
+  sql.exec(
+    "INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+    "open_remaining", "0",
+  );
+  sql.exec(
+    "INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+    INCIDENT_SHELF_RESET_KEY, resetId,
+  );
+  return true;
+}
+
 /* ── The Durable Object ───────────────────────────────────────────── */
 
 export class Recorder {
@@ -166,6 +195,7 @@ export class Recorder {
           value TEXT NOT NULL
         );
       `);
+      resetIncidentShelf(this.sql);
     });
   }
 
