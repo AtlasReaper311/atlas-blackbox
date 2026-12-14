@@ -6,7 +6,10 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
+  checks: read
   contents: read
+  pull-requests: read
 
 concurrency:
   group: ${{ github.repository }}-deploy-${{ github.ref }}
@@ -14,7 +17,7 @@ concurrency:
 
 jobs:
   deploy:
-    uses: AtlasReaper311/atlas-infra/.github/workflows/deploy-worker.yml@4df8b619700d52ae46142a9f0c8b7e0fc50b24fd # atlas-infra Gardener batch two and Wrangler pin input
+    uses: AtlasReaper311/atlas-infra/.github/workflows/deploy-worker.yml@c129326d68fcec0481eb475c4b101d6a3ffe7eb7 # atlas-infra production publish gate
     with:
       worker_name: atlas-blackbox
       wrangler_version: "4.120.0"
@@ -25,7 +28,7 @@ jobs:
   verify-production:
     name: Verify published postmortems
     needs: deploy
-    if: github.ref_name == 'main' && needs.deploy.result == 'success'
+    if: github.ref_name == 'main' && needs.deploy.result == 'success' && needs.deploy.outputs.published == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
