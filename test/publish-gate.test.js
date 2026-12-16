@@ -16,10 +16,27 @@ const source = readFileSync(
 const CONDITIONS = {
   "github.event_name == 'workflow_dispatch' || github.ref_name != 'main'": (event, ref) =>
     event === "workflow_dispatch" || ref !== "main",
+  "(needs.checks-passed.result == 'success' || needs.checks-passed.result == 'skipped') && (github.event_name == 'workflow_dispatch' || github.ref_name != 'main')":
+    (event, ref) => event === "workflow_dispatch" || ref !== "main",
   "github.event_name == 'workflow_dispatch'": (event) => event === "workflow_dispatch",
   "github.event_name == 'workflow_dispatch' && github.ref_name == 'main'": (event, ref) =>
     event === "workflow_dispatch" && ref === "main",
 };
+
+function jobBlock(text, jobName) {
+  const jobsAt = text.indexOf("\njobs:\n");
+  if (jobsAt < 0) {
+    throw new Error("deploy workflow has no jobs block");
+  }
+  const body = text.slice(jobsAt);
+  const start = body.search(new RegExp(`\\n {2}${jobName}:\\n`));
+  if (start < 0) {
+    return "";
+  }
+  const rest = body.slice(start + 1);
+  const boundary = rest.slice(1).search(/\n {2}[a-z]/);
+  return boundary < 0 ? rest : rest.slice(0, boundary + 1);
+}
 
 function starts(text, event, ref) {
   const jobsAt = text.indexOf("\njobs:\n");
@@ -44,7 +61,11 @@ function starts(text, event, ref) {
       return false;
     }
   }
-  const conditionMatch = text.slice(jobsAt).match(/\n {4}if: \$\{\{([^}]+)\}\}/);
+  const deploy = jobBlock(text, "deploy");
+  if (!deploy) {
+    return false;
+  }
+  const conditionMatch = deploy.match(/\n {4}if: \$\{\{([^}]+)\}\}/);
   if (!conditionMatch) {
     return true;
   }
@@ -64,7 +85,21 @@ function usesPublishGate(text) {
   );
 }
 
-test("a valid production publish is allowed", () => {
+test("a valid explicit publish is allowed", () => {
+  const gate = jobBlock(source, "checks-passed");
+  assert.ok(gate, "deploy workflow has no checks-passed job");
+  assert.match(gate, /if: \$\{\{ github\.event_name == 'workflow_dispatch' \}\}/);
+  assert.match(gate, /timeout-minutes: 35/);
+  assert.match(
+    gate,
+    /ref: d1b1b308301c1413788a201bbcc128e117495f8d # atlas-infra production publish gate; waits for in-progress CI/,
+  );
+  assert.match(gate, /ATLAS_PUBLISH_WAIT_SECONDS: "1800"/);
+  assert.match(gate, /ATLAS_PUBLISH_POLL_SECONDS: "15"/);
+  assert.match(gate, /require_publish_checks\.py/);
+  assert.match(gate, /decision != 'publish'/);
+  assert.match(source, /caller_event: \$\{\{ github\.event_name \}\}/);
+  assert.equal(source.includes("c129326d68fcec0481eb475c4b101d6a3ffe7eb7"), false);
   assert.equal(starts(source, "workflow_dispatch", "main"), true);
   assert.equal(usesPublishGate(source), true);
 });
@@ -87,16 +122,20 @@ test("a dispatch off main still starts the deploy job", () => {
   assert.equal(starts(source, "workflow_dispatch", "dev"), DISPATCH_OFF_MAIN_IS_ALLOWED);
 });
 
-test("a push-to-main workflow is detected", () => {
+test("an invalid publish is refused", () => {
   const invalid = [
     "on:",
     "  push:",
     "    branches: [main]",
     "jobs:",
     "  deploy:",
-    "    uses: AtlasReaper311/atlas-infra/.github/workflows/deploy-worker.yml@example",
+    "    uses: AtlasReaper311/atlas-infra/.github/workflows/deploy-worker.yml@c129326d68fcec0481eb475c4b101d6a3ffe7eb7",
     "",
   ].join("\n");
   assert.equal(starts(invalid, "push", "main"), true);
+  assert.equal(jobBlock(invalid, "checks-passed"), "");
   assert.equal(starts(source, "push", "main"), false);
+  for (const event of ["pull_request", "workflow_run", "schedule"]) {
+    assert.equal(starts(source, event, "main"), false, event);
+  }
 });
