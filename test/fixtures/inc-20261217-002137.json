@@ -1,0 +1,449 @@
+{
+  "_source": "Public GET https://api.atlas-systems.uk/blackbox/incidents/inc-20261217-002137, read 2026-12-17 about 00:35 UTC. Frames and triggers copied verbatim.",
+  "ok": true,
+  "id": "inc-20261217-002137",
+  "ts": 1797466897871,
+  "sealed": true,
+  "triggers": [
+    {
+      "ts": "2026-12-17T00:20:54.848Z",
+      "level": "failure",
+      "dialect": "envelope",
+      "event": "infra_health",
+      "title": "Infra health: sentinel silent",
+      "message": "no report from SPECULAR-CORE for 21 minutes; machine asleep, tunnel down, or the sentinel itself died"
+    }
+  ],
+  "frame_count": 14,
+  "frames": [
+    {
+      "ts": 1797466237866,
+      "telemetry": {
+        "fetched_ok": true,
+        "online": false,
+        "sampled_at": "2026-12-17T00:00:25.958569Z",
+        "last_seen": "2026-12-17T00:00:37.165Z",
+        "gpu": {
+          "name": "",
+          "utilisation_pct": null,
+          "temperature_c": null,
+          "vram_used_mb": null,
+          "vram_total_mb": null
+        },
+        "cpu_pct": 0.8,
+        "ram": {
+          "pct": 24,
+          "used_gb": 7.5,
+          "total_gb": 31.3
+        },
+        "ollama": {
+          "reachable": false,
+          "loaded": []
+        }
+      },
+      "events": []
+    },
+    {
+      "ts": 1797466297867,
+      "telemetry": {
+        "fetched_ok": true,
+        "online": false,
+        "sampled_at": "2026-12-17T00:00:25.958569Z",
+        "last_seen": "2026-12-17T00:00:37.165Z",
+        "gpu": {
+          "name": "",
+          "utilisation_pct": null,
+          "temperature_c": null,
+          "vram_used_mb": null,
+          "vram_total_mb": null
+        },
+        "cpu_pct": 0.8,
+        "ram": {
+          "pct": 24,
+          "used_gb": 7.5,
+          "total_gb": 31.3
+        },
+        "ollama": {
+          "reachable": false,
+          "loaded": []
+        }
+      },
+      "events": []
+    },
+    {
+      "ts": 1797466357868,
+      "telemetry": {
+        "fetched_ok": true,
+        "online": false,
+        "sampled_at": "2026-12-17T00:00:25.958569Z",
+        "last_seen": "2026-12-17T00:00:37.165Z",
+        "gpu": {
+          "name": "",
+          "utilisation_pct": null,
+          "temperature_c": null,
+          "vram_used_mb": null,
+          "vram_total_mb": null
+        },
+        "cpu_pct": 0.8,
+        "ram": {
+          "pct": 24,
+          "used_gb": 7.5,
+          "total_gb": 31.3
+        },
+        "ollama": {
+          "reachable": false,
+          "loaded": []
+        }
+      },
+      "events": [
+        {
+          "ts": "2026-12-17T00:12:18.096Z",
+          "level": "info",
+          "dialect": "github",
+          "event": "github:push",
+          "title": "Push to AtlasReaper311/site-pulse",
+          "message": "chore(deps-dev): bump the npm-minor-patch group with 2 updates (#43)"
+        },
+        {
+          "ts": "2026-12-17T00:12:19.469Z",
+          "level": "warning",
+          "dialect": "github",
+          "event": "github:push",
+          "title": "Branch deleted on AtlasReaper311/site-pulse",
+          "message": "`dependabot/npm_and_yarn/main/npm-minor-patch-a6aedf81be`"
+        },
+        {
+          "ts": "2026-12-17T00:12:26.734Z",
+          "level": "success",
+          "dialect": "github",
+          "event": "github:dependabot_alert",
+          "title": "Dependabot alert fixed: AtlasReaper311/site-pulse",
+          "message": "ws: Memory exhaustion DoS via unbounded automatic pong responses"
+        }
+      ]
+    },
+    {
+      "ts": 1797466417868,
+      "telemetry": {
+        "fetched_ok": true,
+        "online": false,
+        "sampled_at": "2026-12-17T00:00:25.958569Z",
+        "last_seen": "2026-12-17T00:00:37.165Z",
+        "gpu": {
+          "name": "",
+          "utilisation_pct": null,
+          "temperature_c": null,
+          "vram_used_mb": null,
+          "vram_total_mb": null
+        },
+        "cpu_pct": 0.8,
+        "ram": {
+          "pct": 24,
+          "used_gb": 7.5,
+          "total_gb": 31.3
+        },
+        "ollama": {
+          "reachable": false,
+          "loaded": []
+        }
+      },
+      "events": []
+    },
+    {
+      "ts": 1797466477869,
+      "telemetry": {
+        "fetched_ok": true,
+        "online": false,
+        "sampled_at": "2026-12-17T00:00:25.958569Z",
+        "last_seen": "2026-12-17T00:00:37.165Z",
+        "gpu": {
+          "name": "",
+          "utilisation_pct": null,
+          "temperature_c": null,
+          "vram_used_mb": null,
+          "vram_total_mb": null
+        },
+        "cpu_pct": 0.8,
+        "ram": {
+          "pct": 24,
+          "used_gb": 7.5,
+          "total_gb": 31.3
+        },
+        "ollama": {
+          "reachable": false,
+          "loaded": []
+        }
+      },
+      "events": [
+        {
+          "ts": "2026-12-17T00:13:56.074Z",
+          "level": "info",
+          "dialect": "github",
+          "event": "github:push",
+          "title": "Push to AtlasReaper311/atlas-kit-python-rag",
+          "message": "build(deps): raise pypdf floor to 6.21.4 (#39)"
+        },
+        {
+          "ts": "2026-12-17T00:13:57.179Z",
+          "level": "warning",
+          "dialect": "github",
+          "event": "github:push",
+          "title": "Branch deleted on AtlasReaper311/atlas-kit-python-rag",
+          "message": "`feat/pypdf-floor`"
+        }
+      ]
+    },
+    {
+      "ts": 1797466537869,
+      "telemetry": {
+        "fetched_ok": true,
+        "online": false,
+        "sampled_at": "2026-12-17T00:00:25.958569Z",
+        "last_seen": "2026-12-17T00:00:37.165Z",
+        "gpu": {
+          "name": "",
+          "utilisation_pct": null,
+          "temperature_c": null,
+          "vram_used_mb": null,
+          "vram_total_mb": null
+        },
+        "cpu_pct": 0.8,
+        "ram": {
+          "pct": 24,
+          "used_gb": 7.5,
+          "total_gb": 31.3
+        },
+        "ollama": {
+          "reachable": false,
+          "loaded": []
+        }
+      },
+      "events": []
+    },
+    {
+      "ts": 1797466597869,
+      "telemetry": {
+        "fetched_ok": true,
+        "online": false,
+        "sampled_at": "2026-12-17T00:00:25.958569Z",
+        "last_seen": "2026-12-17T00:00:37.165Z",
+        "gpu": {
+          "name": "",
+          "utilisation_pct": null,
+          "temperature_c": null,
+          "vram_used_mb": null,
+          "vram_total_mb": null
+        },
+        "cpu_pct": 0.8,
+        "ram": {
+          "pct": 24,
+          "used_gb": 7.5,
+          "total_gb": 31.3
+        },
+        "ollama": {
+          "reachable": false,
+          "loaded": []
+        }
+      },
+      "events": []
+    },
+    {
+      "ts": 1797466657869,
+      "telemetry": {
+        "fetched_ok": true,
+        "online": false,
+        "sampled_at": "2026-12-17T00:00:25.958569Z",
+        "last_seen": "2026-12-17T00:00:37.165Z",
+        "gpu": {
+          "name": "",
+          "utilisation_pct": null,
+          "temperature_c": null,
+          "vram_used_mb": null,
+          "vram_total_mb": null
+        },
+        "cpu_pct": 0.8,
+        "ram": {
+          "pct": 24,
+          "used_gb": 7.5,
+          "total_gb": 31.3
+        },
+        "ollama": {
+          "reachable": false,
+          "loaded": []
+        }
+      },
+      "events": []
+    },
+    {
+      "ts": 1797466717870,
+      "telemetry": {
+        "fetched_ok": true,
+        "online": false,
+        "sampled_at": "2026-12-17T00:00:25.958569Z",
+        "last_seen": "2026-12-17T00:00:37.165Z",
+        "gpu": {
+          "name": "",
+          "utilisation_pct": null,
+          "temperature_c": null,
+          "vram_used_mb": null,
+          "vram_total_mb": null
+        },
+        "cpu_pct": 0.8,
+        "ram": {
+          "pct": 24,
+          "used_gb": 7.5,
+          "total_gb": 31.3
+        },
+        "ollama": {
+          "reachable": false,
+          "loaded": []
+        }
+      },
+      "events": []
+    },
+    {
+      "ts": 1797466777871,
+      "telemetry": {
+        "fetched_ok": true,
+        "online": false,
+        "sampled_at": "2026-12-17T00:00:25.958569Z",
+        "last_seen": "2026-12-17T00:00:37.165Z",
+        "gpu": {
+          "name": "",
+          "utilisation_pct": null,
+          "temperature_c": null,
+          "vram_used_mb": null,
+          "vram_total_mb": null
+        },
+        "cpu_pct": 0.8,
+        "ram": {
+          "pct": 24,
+          "used_gb": 7.5,
+          "total_gb": 31.3
+        },
+        "ollama": {
+          "reachable": false,
+          "loaded": []
+        }
+      },
+      "events": []
+    },
+    {
+      "ts": 1797466837871,
+      "telemetry": {
+        "fetched_ok": true,
+        "online": false,
+        "sampled_at": "2026-12-17T00:00:25.958569Z",
+        "last_seen": "2026-12-17T00:00:37.165Z",
+        "gpu": {
+          "name": "",
+          "utilisation_pct": null,
+          "temperature_c": null,
+          "vram_used_mb": null,
+          "vram_total_mb": null
+        },
+        "cpu_pct": 0.8,
+        "ram": {
+          "pct": 24,
+          "used_gb": 7.5,
+          "total_gb": 31.3
+        },
+        "ollama": {
+          "reachable": false,
+          "loaded": []
+        }
+      },
+      "events": []
+    },
+    {
+      "ts": 1797466897871,
+      "telemetry": {
+        "fetched_ok": true,
+        "online": false,
+        "sampled_at": "2026-12-17T00:00:25.958569Z",
+        "last_seen": "2026-12-17T00:00:37.165Z",
+        "gpu": {
+          "name": "",
+          "utilisation_pct": null,
+          "temperature_c": null,
+          "vram_used_mb": null,
+          "vram_total_mb": null
+        },
+        "cpu_pct": 0.8,
+        "ram": {
+          "pct": 24,
+          "used_gb": 7.5,
+          "total_gb": 31.3
+        },
+        "ollama": {
+          "reachable": false,
+          "loaded": []
+        }
+      },
+      "events": [
+        {
+          "ts": "2026-12-17T00:20:54.848Z",
+          "level": "failure",
+          "dialect": "envelope",
+          "event": "infra_health",
+          "title": "Infra health: sentinel silent",
+          "message": "no report from SPECULAR-CORE for 21 minutes; machine asleep, tunnel down, or the sentinel itself died"
+        }
+      ]
+    },
+    {
+      "ts": 1797466957871,
+      "telemetry": {
+        "fetched_ok": true,
+        "online": false,
+        "sampled_at": "2026-12-17T00:00:25.958569Z",
+        "last_seen": "2026-12-17T00:00:37.165Z",
+        "gpu": {
+          "name": "",
+          "utilisation_pct": null,
+          "temperature_c": null,
+          "vram_used_mb": null,
+          "vram_total_mb": null
+        },
+        "cpu_pct": 0.8,
+        "ram": {
+          "pct": 24,
+          "used_gb": 7.5,
+          "total_gb": 31.3
+        },
+        "ollama": {
+          "reachable": false,
+          "loaded": []
+        }
+      },
+      "events": []
+    },
+    {
+      "ts": 1797467017871,
+      "telemetry": {
+        "fetched_ok": true,
+        "online": false,
+        "sampled_at": "2026-12-17T00:00:25.958569Z",
+        "last_seen": "2026-12-17T00:00:37.165Z",
+        "gpu": {
+          "name": "",
+          "utilisation_pct": null,
+          "temperature_c": null,
+          "vram_used_mb": null,
+          "vram_total_mb": null
+        },
+        "cpu_pct": 0.8,
+        "ram": {
+          "pct": 24,
+          "used_gb": 7.5,
+          "total_gb": 31.3
+        },
+        "ollama": {
+          "reachable": false,
+          "loaded": []
+        }
+      },
+      "events": []
+    }
+  ]
+}
