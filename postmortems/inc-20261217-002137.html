@@ -1,7 +1,12 @@
 <h2>What broke  </h2>
 <p>The machine SPECULAR-CORE was powered off shortly after 00:00 UTC and was silent for at least 21 minutes, so it sent no reports. The sentinel's silence check raised an infra health alert at 00:20:54Z. The shutdown was unplanned and not a synthetic drill. It was not caused by any estate component or deployment.  </p>
 <h2>Timeline  </h2>
-<p>2026-12-17 00:00:37Z, machine last reported, 20 minutes before the alarm   2026-12-17 00:10:37Z, machine offline: telemetry repeats its last report, not a live reading   2026-12-17 00:20:54Z, ALARM [failure] Infra health: sentinel silent: no report from SPECULAR-CORE for 21 minutes; machine asleep, tunnel down, or the sentinel itself died   2026-12-17 00:21:37Z, machine offline: telemetry repeats its last report, not a live reading  </p>
+<ul>
+<li>2026-12-17 00:00:37Z, machine last reported, 20 minutes before the alarm</li>
+<li>2026-12-17 00:10:37Z, machine offline: telemetry repeats its last report, not a live reading</li>
+<li>2026-12-17 00:20:54Z, ALARM [failure] Infra health: sentinel silent: no report from SPECULAR-CORE for 21 minutes; machine asleep, tunnel down, or the sentinel itself died</li>
+<li>2026-12-17 00:21:37Z, machine offline: telemetry repeats its last report, not a live reading</li>
+</ul>
 <h2>Likely cause  </h2>
 <p>Cause: the machine was powered off, so it could not report. The sentinel and telemetry behaved as designed: telemetry repeated its last known state while the machine was offline, and the silence check raised the alarm after the report window lapsed. No estate software fault is indicated.  </p>
 <h2>Relevant history  </h2>
