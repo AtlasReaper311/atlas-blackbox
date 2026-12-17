@@ -10,7 +10,7 @@ Game development solved the same problem for a different audience. A kill-cam or
 
 ## What it deliberately is not
 
-It is not log aggregation. A SIEM answers "search everything, forever"; a black box answers "the last ten minutes, always." Keeping the buffer small is not a cost compromise, it is the design: bounded storage means it can run forever untended, and a ten-minute window forces the recording to stay at the resolution where causality is visible (a deploy marker three minutes before a failure spike tells a story; ninety days of logs tell a database).
+It is not log aggregation. A SIEM answers "search everything, forever"; a black box answers "the last ten minutes, always." Keeping the buffer small is not a cost compromise, it is the design: bounded storage means it can run forever untended, and a ten-minute window forces the recording to stay at the resolution where causality is visible (a deploy marker three minutes before a failure spike tells a story; ninety days of logs tell a database). The buffer itself is thirty minutes, because some alarms arrive late: a silent machine is only reported after twenty minutes of silence, and a recorder that seals the alarm without the start has kept the wrong ten minutes.
 
 It is not alerting. Discord already knows the estate failed within seconds, via `atlas-notify`. This repo exists for the morning after, when the question is no longer "is it down" but "what was the machine doing while it went down, and what shipped just before."
 

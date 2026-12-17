@@ -14,14 +14,16 @@
 
 ![Runtime](https://img.shields.io/badge/runtime-cloudflare_workers-f5a623?style=flat-square&labelColor=0a0a0f)
 ![Storage](https://img.shields.io/badge/storage-durable_object_sqlite-4ade80?style=flat-square&labelColor=0a0a0f)
-![Buffer](https://img.shields.io/badge/buffer-10min_rolling-aaa9a0?style=flat-square&labelColor=0a0a0f)
+![Buffer](https://img.shields.io/badge/buffer-30min_rolling-aaa9a0?style=flat-square&labelColor=0a0a0f)
 ![Plan](https://img.shields.io/badge/plan-workers_plus-aaa9a0?style=flat-square&labelColor=0a0a0f)
 
 A rolling black-box recorder for Atlas Systems. Once a minute it writes one frame: a trimmed hardware snapshot from [`specular-telemetry`](https://github.com/AtlasReaper311/specular-telemetry) plus everything that landed in [`atlas-notify`](https://github.com/AtlasReaper311/atlas-notify)'s ring buffer since the last tick, deploys included. When a `failure`-level event arrives, the recorder copies the entire buffer into an incident before rotation can eat it, records two more frames of aftermath, and seals. The recorder keeps its newest 50 incident rows; a reviewed and published postmortem is stored separately, so its page remains available after that incident row ages out. The question it exists to answer is not "did something fail" (Discord already says so) but "what was the estate doing for the ten minutes before it did". The framing is borrowed deliberately from flight recorders and game replay systems; [`why-this-exists.md`](./why-this-exists.md) makes that connection explicit.
 
 ## What a frame holds
 
-Per tick (60s, Durable Object alarm): `{ts, telemetry, events[]}`. Telemetry is trimmed to the gauges a replay renders (GPU load, GPU temperature, VRAM, CPU, RAM, Ollama reachability); events are the ring-buffer entries new since the last tick, each with its own precise timestamp and dialect (`github` entries are CI/deploy activity, `alert` entries are Worker runtime envelopes). Bounded on purpose: ~12 live frames of a few KB, at most 50 incidents. It is a black box, not a SIEM.
+Per tick (60s, Durable Object alarm): `{ts, telemetry, events[]}`. Telemetry is trimmed to the gauges a replay renders (GPU load, GPU temperature, VRAM, CPU, RAM, Ollama reachability); events are the ring-buffer entries new since the last tick, each with its own precise timestamp and dialect (`github` entries are CI/deploy activity, `alert` entries are Worker runtime envelopes). Bounded on purpose: ~32 live frames of a few KB, at most 50 incidents. It is a black box, not a SIEM.
+
+The buffer holds 30 minutes, although the question is still the ten minutes before a failure. Some failures are only reported late. The sentinel dead-man's switch in `atlas-api-public` waits 20 minutes before it reports a silent machine, so with a 10-minute buffer the start had already rotated away by the time the alarm sealed the incident (`inc-20261217-002137`). Thirty minutes keeps that start inside the record.
 
 ## API
 
