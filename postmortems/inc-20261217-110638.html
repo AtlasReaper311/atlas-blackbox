@@ -1,0 +1,14 @@
+<h2>What broke  </h2>
+<p>No production component broke. This was an intentional Blackbox certification event triggered by a synthetic failure via POST /blackbox/test-incident. The event was designed to validate the capture, aftermath recording, sealing, evidence retrieval, and drafting processes.  </p>
+<h2>Timeline  </h2>
+<p>2026-12-17 11:06:38Z | [failure] (test-incident) arc iii drill: Synthetic trigger via POST /blackbox/test-incident   2026-12-17 11:06:38Z | telemetry: cpu_pct 1.3-&gt;1.4; ram.pct 20.8-&gt;20.9   2026-12-17 11:06:38Z | telemetry: no numeric change  </p>
+<h2>Likely cause  </h2>
+<p>Known cause: a deliberate synthetic trigger via POST /blackbox/test-incident. The event was expected to validate the Blackbox certification process. Evidence confirming whether capture, aftermath recording, sealing, evidence retrieval, and drafting behaved as expected would be found in the full recording window and the resulting sealed incident.  </p>
+<h2>Relevant history  </h2>
+<p>No prior incident is relevant: this was a planned Blackbox certification drill.  </p>
+<h2>Suggested next steps  </h2>
+<ul>
+<li>Confirm that the synthetic trigger was correctly captured and sealed.  </li>
+<li>Review the recording window to ensure that all expected telemetry and events were recorded.  </li>
+<li>Evaluate whether the evidence retrieval and drafting processes behaved as expected.  </li>
+</ul>
