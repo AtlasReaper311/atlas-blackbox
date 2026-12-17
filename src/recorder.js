@@ -18,17 +18,23 @@
  * transactional write, incidents are queryable rows, and the alarm API
  * gives the 60s tick without a per-minute cron.
  *
- * Bounded, cheap, not a SIEM: ~12 live frames of a few KB each, at most
- * 50 incidents of a few tens of KB. The point is the ten minutes before
- * a failure, not log aggregation.
+ * Bounded, cheap, not a SIEM: ~32 live frames of a few KB each, at most
+ * 50 incidents of a few tens of KB. The point is the minutes before a
+ * failure, not log aggregation.
  */
 
 import { notify } from "./notify.js";
 
 /* ── Tunables ─────────────────────────────────────────────────────── */
 export const TICK_MS = 60_000;
-export const BUFFER_MS = 10 * 60_000 + 90_000; /* 10 min window + slack so
-  the frame that carries the trigger still has a full tail behind it */
+/* 30 min window + slack. The sentinel dead-man's switch in
+   atlas-api-public only reports a silent machine after
+   STALE_AFTER_SECONDS (1200s, 20 min), so a 10 min buffer sealed an
+   alarm whose start had already rotated away (inc-20261217-002137).
+   30 min keeps that start inside the record; the slack keeps the
+   trigger frame's full tail. */
+export const SENTINEL_STALE_AFTER_MS = 20 * 60_000;
+export const BUFFER_MS = 30 * 60_000 + 90_000;
 export const AFTERMATH_FRAMES = 2;   /* kill-cams show the hit AND the fall */
 export const INCIDENT_DEDUPE_MS = 5 * 60_000; /* a failure storm is one
   incident with many triggers, not thirty incidents */
