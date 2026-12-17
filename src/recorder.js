@@ -24,6 +24,7 @@
  */
 
 import { notify } from "./notify.js";
+import { describeIncidentWindow } from "./window.js";
 
 /* ── Tunables ─────────────────────────────────────────────────────── */
 export const TICK_MS = 60_000;
@@ -430,14 +431,19 @@ export class Recorder {
         .exec("SELECT id, ts, sealed, triggers, window_json, frame_count FROM incidents WHERE id = ?", detail[1])
         .toArray()[0];
       if (!row) return Response.json({ ok: false, error: "no such incident" }, { status: 404 });
+      const triggers = JSON.parse(row.triggers);
+      const frames = JSON.parse(row.window_json);
       return Response.json({
         ok: true,
         id: row.id,
         ts: row.ts,
         sealed: row.sealed === 1,
-        triggers: JSON.parse(row.triggers),
+        triggers,
         frame_count: row.frame_count,
-        frames: JSON.parse(row.window_json),
+        frames,
+        /* Additive: plain facts derived from the same row (kind, onset,
+           offline frames). Readers that ignore it are unaffected. */
+        window: describeIncidentWindow({ triggers, frames }),
       });
     }
 

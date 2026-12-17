@@ -30,7 +30,7 @@ All under `api.atlas-systems.uk/blackbox`, read-only routes open (the estate's o
 | Route | What it returns |
 |---|---|
 | `GET /blackbox/incidents` | Recorded incidents, newest first: id, trigger, frame count, sealed |
-| `GET /blackbox/incidents/:id` | One incident: triggers plus the full frame window |
+| `GET /blackbox/incidents/:id` | One incident: triggers, the full frame window, and a `window` summary of plain facts (kind, onset, offline frames, event counts) |
 | `GET /blackbox/incidents/:id/postmortem` | Published postmortem, retained separately from the rolling incident shelf |
 | `GET /blackbox/status` | Recorder heartbeat: buffer depth, last tick, alarm state |
 | `GET /blackbox/health` | Liveness |
@@ -38,6 +38,15 @@ All under `api.atlas-systems.uk/blackbox`, read-only routes open (the estate's o
 | `POST /blackbox/test-incident` | Ground test; `Bearer BLACKBOX_TOKEN` |
 
 Sealed incidents are immutable by construction, so the Worker serves them with an hour of edge cache; the list gets 30s. Same conditional philosophy as the estate's KV write rule, applied to cache headers.
+
+## The window summary
+
+`window` is derived from the same row on every read by `src/window.js`, a pure function with no clock or network. It states only what the record shows:
+
+- `kind`: `drill`, `deploy-blocked` (the shared deploy workflow's `Blocked:` outcome, nothing published), `machine-silent` (the sentinel-silent health envelope), or `failure`. Taken from trigger fields, never guessed.
+- `onset`: for a silent machine, the telemetry's own last report time. Otherwise null, because the record holds no onset evidence.
+- `window_covers_onset`: false when the failure began before the recording. A sentinel only reports silence after its grace period, so the ten minutes can sit entirely after the start.
+- `frames.offline`: frames from a machine that was not reporting. Those frames repeat the last good CPU and RAM numbers from upstream, so readers must treat them as unknown, not as quiet.
 
 ## Why a Durable Object with SQLite, not KV
 
