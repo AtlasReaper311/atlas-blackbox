@@ -33,7 +33,8 @@ jobs:
       - name: Lint and parse Worker modules
         run: |
           npm run lint
-          node --check src/_meta.js
+          node --check src/kit/meta.js
+          node --check src/kit/auth.js
           node --check src/index.js
           node --check src/notify.js
           node --check src/recorder.js
@@ -41,6 +42,9 @@ jobs:
 
       - name: Run offline Worker regression suite
         run: npm test
+
+      - name: Verify vendored worker-meta-kit files
+        run: python3 scripts/verify_vendored.py --manifest kit/worker-meta-kit-2.0.0.release-manifest.json --dir src/kit --file meta.js --file auth.js
 
       - name: Validate Worker configuration and postmortem manifest
         run: |
