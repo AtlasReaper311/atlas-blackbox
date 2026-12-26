@@ -1,4 +1,5 @@
-import { handleMeta } from "./_meta.js";
+import { authenticate } from "./kit/auth.js";
+import { handleMeta } from "./kit/meta.js";
 import { Recorder } from "./recorder.js";
 
 const META = {
@@ -164,8 +165,9 @@ export default {
     }
 
     if (path === "/test-incident" && request.method === "POST") {
-      const auth = request.headers.get("authorization") || "";
-      if (!env.BLACKBOX_TOKEN || auth !== `Bearer ${env.BLACKBOX_TOKEN}`) {
+      // Authenticate before reading the body or touching the recorder.
+      const auth = await authenticate(request, env.BLACKBOX_TOKEN);
+      if (!auth.ok) {
         return json({ ok: false, error: "unauthorised" }, { status: 401 });
       }
       const res = await recorder(env).fetch("https://do/internal/test-incident", {
